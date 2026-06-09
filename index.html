@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flor de Critica</title>
+    <link rel="stylesheet" href="styles.css?v=20260609-2" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Comunidad de reseñas</p>
+        <h1>Flor de Critica</h1>
+      </div>
+      <div class="session" id="sessionPanel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">MVP funcional</p>
+          <h2>Peliculas, series y libros con reseñas, estrellas y debate.</h2>
+          <p>
+            Una app sencilla para empezar: los usuarios puntuan, comentan y conversan alrededor de cada historia.
+          </p>
+        </div>
+        <form class="auth-box" id="authForm">
+          <h3 id="authTitle">Entrar</h3>
+          <label>
+            Nombre
+            <input id="nameInput" type="text" placeholder="Tu nombre" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input id="emailInput" type="email" placeholder="tu@email.com" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="passwordInput" type="password" placeholder="Minimo 6 caracteres" required />
+          </label>
+          <div class="auth-actions">
+            <button class="primary" type="submit" id="authSubmit">Iniciar sesion</button>
+            <button class="ghost" type="button" id="authToggle">Crear cuenta</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel hidden" id="adminPanel">
+        <div>
+          <p class="eyebrow">Panel admin</p>
+          <h2>Sumar al catalogo</h2>
+        </div>
+        <form class="admin-form" id="workForm">
+          <input id="workTitle" type="text" placeholder="Titulo" required />
+          <select id="workType" required>
+            <option value="movie">Pelicula</option>
+            <option value="series">Serie</option>
+            <option value="book">Libro</option>
+          </select>
+          <input id="workGenre" type="text" placeholder="Genero" required />
+          <textarea id="workDescription" placeholder="Descripcion breve" required></textarea>
+          <button class="primary" type="submit">Publicar obra</button>
+        </form>
+        <div class="admin-tools">
+          <button class="ghost" type="button" id="importExternal">Importar titulos externos</button>
+          <p class="hint" id="importStatus">Trae series, peliculas y libros desde APIs publicas.</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="catalog-shell">
+          <div class="catalog-toolbar">
+            <div>
+              <p class="eyebrow">Catalogo</p>
+              <h2>Explorar obras</h2>
+            </div>
+            <div class="type-tabs" aria-label="Filtrar por tipo">
+              <button class="filter active" type="button" data-filter="all">Todo</button>
+              <button class="filter" type="button" data-filter="movie">Peliculas</button>
+              <button class="filter" type="button" data-filter="series">Series</button>
+              <button class="filter" type="button" data-filter="book">Libros</button>
+            </div>
+            <label class="genre-control">
+              Genero
+              <select id="genreFilter">
+                <option value="all">Todos los generos</option>
+              </select>
+            </label>
+            <p class="catalog-count" id="catalogCount"></p>
+          </div>
+          <section class="catalog" id="catalog"></section>
+        </section>
+
+        <section class="detail" id="detail"></section>
+      </section>
+    </main>
+
+    <template id="emptyDetail">
+      <div class="empty">
+        <p class="eyebrow">Selecciona una obra</p>
+        <h2>Abre una ficha para puntuar, comentar o entrar al hilo.</h2>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
